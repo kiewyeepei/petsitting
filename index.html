@@ -47,19 +47,23 @@
       color: inherit;
     }
 
+    img {
+      display: block;
+      width: 100%;
+    }
+
     .container {
       width: min(1100px, 90%);
       margin: auto;
     }
 
-    /* NAV */
-
     nav {
-      background: white;
+      background: rgba(255,255,255,0.96);
       border-bottom: 1px solid #eee;
       position: sticky;
       top: 0;
       z-index: 100;
+      backdrop-filter: blur(10px);
     }
 
     .nav-inner {
@@ -90,8 +94,6 @@
       border-radius: 999px;
     }
 
-    /* HERO */
-
     .hero {
       background:
         radial-gradient(circle at top left, #ffb35f 0, transparent 32%),
@@ -102,7 +104,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 50px;
       align-items: center;
     }
@@ -157,29 +159,31 @@
 
     .hero-card {
       background: white;
-      padding: 30px;
-      border-radius: 28px;
-      transform: rotate(2deg);
-      box-shadow: 0 18px 45px rgba(57, 37, 31, 0.12);
+      padding: 16px;
+      border-radius: 30px;
+      transform: rotate(1.5deg);
+      box-shadow: 0 18px 45px rgba(57, 37, 31, 0.15);
     }
 
-    .dog-placeholder {
-      height: 320px;
+    .hero-photo {
+      height: 420px;
+      object-fit: cover;
+      object-position: center 35%;
       border-radius: 22px;
-      background: var(--yellow-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 5rem;
-      margin-bottom: 20px;
     }
 
-    .hero-card h3 {
+    .hero-card-copy {
+      padding: 18px 10px 8px;
+    }
+
+    .hero-card-copy h3 {
       font-size: 1.6rem;
+      margin-bottom: 5px;
     }
 
-    /* GENERAL */
+    .hero-card-copy p {
+      color: var(--muted);
+    }
 
     section {
       padding: 85px 0;
@@ -200,8 +204,6 @@
     .section-heading p {
       color: var(--muted);
     }
-
-    /* FEATURES */
 
     .features-grid {
       display: grid;
@@ -229,8 +231,6 @@
       color: var(--muted);
       font-size: 0.95rem;
     }
-
-    /* SERVICES */
 
     .services {
       background: var(--yellow-light);
@@ -277,23 +277,25 @@
       margin-right: 10px;
     }
 
-    /* SHAMU */
-
     .shamu-grid {
       display: grid;
-      grid-template-columns: 0.8fr 1.2fr;
+      grid-template-columns: 0.9fr 1.1fr;
       gap: 55px;
       align-items: center;
     }
 
-    .shamu-photo {
-      min-height: 420px;
-      background: var(--blue);
+    .shamu-photo-wrap {
       border-radius: 35px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 7rem;
+      overflow: hidden;
+      background: var(--blue);
+      min-height: 460px;
+    }
+
+    .shamu-photo {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      object-position: center 55%;
     }
 
     .shamu-copy h2 {
@@ -316,7 +318,38 @@
       margin-bottom: 18px;
     }
 
-    /* AVAILABILITY */
+    .gallery-section {
+      background: #fff9dd;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 16px;
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      border-radius: 24px;
+      min-height: 360px;
+      background: white;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-card.large {
+      min-height: 460px;
+    }
+
+    .gallery-caption {
+      text-align: center;
+      margin-top: 22px;
+      color: var(--muted);
+    }
 
     .availability {
       background: white;
@@ -401,8 +434,6 @@
       border-radius: 50%;
     }
 
-    /* REQUIREMENTS */
-
     .requirements {
       background: var(--orange);
     }
@@ -436,8 +467,6 @@
       margin-top: 20px;
     }
 
-    /* FAQ */
-
     .faq {
       max-width: 800px;
       margin: auto;
@@ -461,8 +490,6 @@
       color: var(--muted);
     }
 
-    /* CTA */
-
     .cta {
       text-align: center;
       background: var(--yellow);
@@ -479,8 +506,6 @@
       margin: 0 auto 25px;
     }
 
-    /* FOOTER */
-
     footer {
       background: var(--brown);
       color: white;
@@ -488,10 +513,7 @@
       text-align: center;
     }
 
-    /* MOBILE */
-
     @media (max-width: 800px) {
-
       .nav-links a:not(.nav-button) {
         display: none;
       }
@@ -513,8 +535,27 @@
         grid-template-columns: 1fr;
       }
 
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card,
+      .gallery-card.large {
+        min-height: 320px;
+      }
+
       .hero-card {
         transform: none;
+      }
+
+      .hero-photo {
+        height: 360px;
+      }
+
+      .shamu-photo-wrap,
+      .shamu-photo {
+        min-height: 0;
+        height: 390px;
       }
 
       section {
@@ -543,16 +584,16 @@
 
 <body>
 
-  <!-- NAVIGATION -->
-
   <nav>
     <div class="container nav-inner">
       <div class="logo">🐾 Shamu's Playhouse</div>
 
       <div class="nav-links">
         <a href="#services">Services</a>
+        <a href="#gallery">Photos</a>
         <a href="#availability">Availability</a>
         <a href="#faq">FAQ</a>
+
         <a class="nav-button"
            href="https://wa.me/60178530815"
            target="_blank">
@@ -561,9 +602,6 @@
       </div>
     </div>
   </nav>
-
-
-  <!-- HERO -->
 
   <header class="hero">
     <div class="container hero-grid">
@@ -594,21 +632,23 @@
       </div>
 
       <div class="hero-card">
-        <div class="dog-placeholder">🐕</div>
+        <img
+          src="IMG_9561.jpeg"
+          alt="Shamu with a guest dog at Shamu's Playhouse"
+          class="hero-photo"
+        >
 
-        <h3>A home away from home.</h3>
-
-        <p>
-          Free-roaming care in a landed home with secure
-          indoor and outdoor spaces.
-        </p>
+        <div class="hero-card-copy">
+          <h3>A home away from home.</h3>
+          <p>
+            Free-roaming care in a landed home with secure
+            indoor and outdoor spaces.
+          </p>
+        </div>
       </div>
 
     </div>
   </header>
-
-
-  <!-- FEATURES -->
 
   <section>
     <div class="container">
@@ -679,9 +719,6 @@
     </div>
   </section>
 
-
-  <!-- SERVICES -->
-
   <section class="services" id="services">
 
     <div class="container">
@@ -722,7 +759,6 @@
 
         </div>
 
-
         <div class="price-card">
 
           <h3>Dog Daycare</h3>
@@ -750,20 +786,20 @@
         </div>
 
       </div>
-
     </div>
 
   </section>
-
-
-  <!-- MEET SHAMU -->
 
   <section>
 
     <div class="container shamu-grid">
 
-      <div class="shamu-photo">
-        🐕
+      <div class="shamu-photo-wrap">
+        <img
+          src="IMG_9606.jpeg"
+          alt="Shamu relaxing inside the home at Shamu's Playhouse"
+          class="shamu-photo"
+        >
       </div>
 
       <div class="shamu-copy">
@@ -789,13 +825,54 @@
         </p>
 
       </div>
-
     </div>
 
   </section>
 
+  <section class="gallery-section" id="gallery">
 
-  <!-- AVAILABILITY -->
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>Life at the Playhouse</h2>
+        <p>
+          Cozy indoor spaces, secure outdoor access and plenty
+          of time to hang out with new furry friends.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-card large">
+          <img
+            src="IMG_9646.jpeg"
+            alt="Shamu and a guest dog relaxing together at home"
+          >
+        </div>
+
+        <div class="gallery-card">
+          <img
+            src="IMG_9606.jpeg"
+            alt="Shamu relaxing inside the home with outdoor access nearby"
+          >
+        </div>
+
+        <div class="gallery-card">
+          <img
+            src="IMG_9561.jpeg"
+            alt="Two dogs waiting happily behind an indoor safety gate"
+          >
+        </div>
+
+      </div>
+
+      <p class="gallery-caption">
+        Real stays, real pups, real home environment 🐾
+      </p>
+
+    </div>
+
+  </section>
 
   <section class="availability" id="availability">
 
@@ -909,9 +986,6 @@
 
   </section>
 
-
-  <!-- REQUIREMENTS -->
-
   <section class="requirements">
 
     <div class="container">
@@ -946,9 +1020,6 @@
     </div>
 
   </section>
-
-
-  <!-- FAQ -->
 
   <section id="faq">
 
@@ -1017,9 +1088,6 @@
 
   </section>
 
-
-  <!-- FINAL CTA -->
-
   <section class="cta">
 
     <div class="container">
@@ -1041,9 +1109,6 @@
     </div>
 
   </section>
-
-
-  <!-- FOOTER -->
 
   <footer>
     <div class="container">
