@@ -922,10 +922,6 @@
           Available · 2 spaces
         </div>
 
-        <div class="legend-item">
-          <div class="dot limited-dot"></div>
-          Limited · 1 space left
-        </div>
 
         <div class="legend-item">
           <div class="dot booked-dot"></div>
@@ -1143,11 +1139,10 @@
   }
 
   function getStatusLabel(status) {
-    if (status === "limited") return "1 left";
-    if (status === "booked") return "Booked";
-    if (status === "unavailable") return "Unavailable";
+    if (status === "booked") return "Fully booked";
+  if (status === "unavailable") return "Unavailable";
 
-    return "2 spaces";
+  return "Available";
   }
 
   function renderCalendar() {
@@ -1195,15 +1190,12 @@
       const dayElement = document.createElement("div");
       dayElement.className = `day ${status}`;
 
-      const number = document.createElement("div");
-      number.className = "day-number";
-      number.textContent = day;
 
       const statusText = document.createElement("div");
       statusText.className = "day-status";
       statusText.textContent = getStatusLabel(status);
 
-      dayElement.appendChild(number);
+statusText.style.display = "block";
       dayElement.appendChild(statusText);
 
       calendarGrid.appendChild(dayElement);
