@@ -876,115 +876,85 @@
 
   <section class="availability" id="availability">
 
-    <div class="container">
+  <div class="container">
 
-      <div class="section-heading">
-        <h2>Check availability</h2>
-        <p>
-          Planning a trip? Take a look at our current availability
-          and message me to confirm your dates.
-        </p>
-      </div>
+    <div class="section-heading">
+      <h2>Check availability</h2>
+      <p>
+        Planning a trip? Check our latest availability below.
+        Dates shown are a guide — please WhatsApp me to confirm your booking.
+      </p>
+    </div>
 
-      <div class="calendar">
+    <div class="calendar">
+
+      <div class="calendar-top">
+
+        <button
+          class="calendar-nav"
+          id="prevMonth"
+          type="button"
+          aria-label="Previous month">
+          ‹
+        </button>
 
         <div class="calendar-header">
-          <h3>October 2026</h3>
-          <p>Current availability</p>
+          <h3 id="calendarMonth"></h3>
+          <p>Maximum 2 guest dogs</p>
         </div>
 
-        <div class="calendar-grid">
-
-          <div class="day-name">Mon</div>
-          <div class="day-name">Tue</div>
-          <div class="day-name">Wed</div>
-          <div class="day-name">Thu</div>
-          <div class="day-name">Fri</div>
-          <div class="day-name">Sat</div>
-          <div class="day-name">Sun</div>
-
-          <div class="day empty"></div>
-          <div class="day empty"></div>
-          <div class="day empty"></div>
-
-          <div class="day">1</div>
-          <div class="day">2</div>
-          <div class="day">3</div>
-          <div class="day">4</div>
-
-          <div class="day">5</div>
-          <div class="day">6</div>
-          <div class="day">7</div>
-          <div class="day">8</div>
-          <div class="day">9</div>
-          <div class="day">10</div>
-          <div class="day">11</div>
-
-          <div class="day">12</div>
-          <div class="day">13</div>
-          <div class="day">14</div>
-          <div class="day">15</div>
-          <div class="day">16</div>
-          <div class="day">17</div>
-          <div class="day">18</div>
-
-          <div class="day">19</div>
-          <div class="day">20</div>
-          <div class="day">21</div>
-          <div class="day">22</div>
-          <div class="day">23</div>
-          <div class="day">24</div>
-          <div class="day">25</div>
-
-          <div class="day">26</div>
-          <div class="day">27</div>
-          <div class="day">28</div>
-          <div class="day">29</div>
-          <div class="day">30</div>
-          <div class="day">31</div>
-
-        </div>
-
-        <div class="calendar-legend">
-
-          <div class="legend-item">
-            <div class="dot" style="background:#bfe6b8;"></div>
-            Available
-          </div>
-
-          <div class="legend-item">
-            <div class="dot" style="background:#ffd866;"></div>
-            1 space left
-          </div>
-
-          <div class="legend-item">
-            <div class="dot" style="background:#f3b5ae;"></div>
-            Fully booked
-          </div>
-
-          <div class="legend-item">
-            <div class="dot" style="background:#e9e6df;"></div>
-            Unavailable
-          </div>
-
-        </div>
+        <button
+          class="calendar-nav"
+          id="nextMonth"
+          type="button"
+          aria-label="Next month">
+          ›
+        </button>
 
       </div>
 
-      <div style="text-align:center; margin-top:30px;">
+      <div class="calendar-grid" id="calendarGrid"></div>
 
-        <a
-          href="https://wa.me/60178530815?text=Hi%20Chelsea!%20I'd%20like%20to%20enquire%20about%20Shamu's%20Playhouse.%20%0A%0AService:%20%0ADates:%20%0ADog's%20name:%20%0ABreed:%20%0AAge:%20"
-          target="_blank"
-          class="button button-dark">
-          Enquire about my dates
-        </a>
+      <div class="calendar-legend">
+
+        <div class="legend-item">
+          <div class="dot available-dot"></div>
+          Available · 2 spaces
+        </div>
+
+        <div class="legend-item">
+          <div class="dot limited-dot"></div>
+          Limited · 1 space left
+        </div>
+
+        <div class="legend-item">
+          <div class="dot booked-dot"></div>
+          Fully booked
+        </div>
+
+        <div class="legend-item">
+          <div class="dot unavailable-dot"></div>
+          Unavailable
+        </div>
 
       </div>
 
     </div>
 
-  </section>
+    <div style="text-align:center; margin-top:30px;">
+
+      <a
+        href="https://wa.me/60178530815?text=Hi%20Chelsea!%20I'd%20like%20to%20enquire%20about%20Shamu's%20Playhouse.%20%0A%0AService:%20%0ADates:%20%0ADog's%20name:%20%0ABreed:%20%0AAge:%20"
+        target="_blank"
+        class="button button-dark">
+        Enquire about my dates
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
 
   <section class="requirements">
 
@@ -1116,6 +1086,7 @@
     </div>
   </footer>
 <script>
+ <script>
   const availability = {
     "2026-10-01": "unavailable",
     "2026-10-02": "unavailable",
@@ -1129,10 +1100,155 @@
     "2026-10-09": "booked"
   };
 
-  // rest of the calendar script goes here
+  const monthNames = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ];
+
+  const dayNames = [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+  ];
+
+  let currentYear = 2026;
+  let currentMonth = 9; // October
+
+  const firstAllowedYear = 2026;
+  const firstAllowedMonth = 9;
+
+  const calendarMonth = document.getElementById("calendarMonth");
+  const calendarGrid = document.getElementById("calendarGrid");
+  const prevMonth = document.getElementById("prevMonth");
+  const nextMonth = document.getElementById("nextMonth");
+
+  function formatDate(year, month, day) {
+    const monthString = String(month + 1).padStart(2, "0");
+    const dayString = String(day).padStart(2, "0");
+
+    return `${year}-${monthString}-${dayString}`;
+  }
+
+  function getStatusLabel(status) {
+    if (status === "limited") return "1 left";
+    if (status === "booked") return "Booked";
+    if (status === "unavailable") return "Unavailable";
+
+    return "2 spaces";
+  }
+
+  function renderCalendar() {
+    calendarGrid.innerHTML = "";
+
+    dayNames.forEach(day => {
+      const header = document.createElement("div");
+      header.className = "day-name";
+      header.textContent = day;
+      calendarGrid.appendChild(header);
+    });
+
+    calendarMonth.textContent =
+      `${monthNames[currentMonth]} ${currentYear}`;
+
+    const firstDay = new Date(
+      Date.UTC(currentYear, currentMonth, 1)
+    );
+
+    const daysInMonth = new Date(
+      Date.UTC(currentYear, currentMonth + 1, 0)
+    ).getUTCDate();
+
+    let weekday = firstDay.getUTCDay();
+
+    // Convert Sunday=0 to Monday=0
+    weekday = weekday === 0 ? 6 : weekday - 1;
+
+    for (let i = 0; i < weekday; i++) {
+      const empty = document.createElement("div");
+      empty.className = "day empty";
+      calendarGrid.appendChild(empty);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateKey = formatDate(
+        currentYear,
+        currentMonth,
+        day
+      );
+
+      const status =
+        availability[dateKey] || "available";
+
+      const dayElement = document.createElement("div");
+      dayElement.className = `day ${status}`;
+
+      const number = document.createElement("div");
+      number.className = "day-number";
+      number.textContent = day;
+
+      const statusText = document.createElement("div");
+      statusText.className = "day-status";
+      statusText.textContent = getStatusLabel(status);
+
+      dayElement.appendChild(number);
+      dayElement.appendChild(statusText);
+
+      calendarGrid.appendChild(dayElement);
+    }
+
+    const atFirstMonth =
+      currentYear === firstAllowedYear &&
+      currentMonth === firstAllowedMonth;
+
+    prevMonth.disabled = atFirstMonth;
+    prevMonth.style.opacity = atFirstMonth ? "0.35" : "1";
+    prevMonth.style.cursor = atFirstMonth ? "not-allowed" : "pointer";
+  }
+
+  prevMonth.addEventListener("click", () => {
+    const atFirstMonth =
+      currentYear === firstAllowedYear &&
+      currentMonth === firstAllowedMonth;
+
+    if (atFirstMonth) return;
+
+    currentMonth--;
+
+    if (currentMonth < 0) {
+      currentMonth = 11;
+      currentYear--;
+    }
+
+    renderCalendar();
+  });
+
+  nextMonth.addEventListener("click", () => {
+    currentMonth++;
+
+    if (currentMonth > 11) {
+      currentMonth = 0;
+      currentYear++;
+    }
+
+    renderCalendar();
+  });
+
+  renderCalendar();
 </script>
 
-</body>
-</html>
 </body>
 </html>
